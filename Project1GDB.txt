@@ -1,0 +1,455 @@
+codio@rebelvisible-younglocate:~/workspace$ cd Project1Files
+codio@rebelvisible-younglocate:~/workspace/Project1Files$ ./Project1.o
+-bash: ./Project1.o: Permission denied
+codio@rebelvisible-younglocate:~/workspace/Project1Files$ ./Project1.o
+-bash: ./Project1.o: Permission denied
+codio@rebelvisible-younglocate:~/workspace/Project1Files$ g++ Project1.o -o Project_1.o
+codio@rebelvisible-younglocate:~/workspace/Project1Files$ ./Project_1.o
+Hello! Welcome to our Investment Company
+Enter your username: 
+Connie
+Enter your password: 
+test
+Invalid Password. Please try again
+Enter your username: 
+Connie
+Enter your password: 
+123456
+Invalid Password. Please try again
+Enter your username: 
+quit
+Enter your password: 
+clear
+Invalid Password. Please try again
+Enter your username: 
+^C
+codio@rebelvisible-younglocate:~/workspace/Project1Files$ gdb Project_1.o
+GNU gdb (Ubuntu 8.1.1-0ubuntu1) 8.1.1
+Copyright (C) 2018 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.  Type "show copying"
+and "show warranty" for details.
+This GDB was configured as "x86_64-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<http://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+<http://www.gnu.org/software/gdb/documentation/>.
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from Project_1.o...(no debugging symbols found)...done.
+(gdb) info functions
+All defined functions:
+
+Non-debugging symbols:
+0x0000000000000c18  _init
+0x0000000000000c40  std::basic_istream<char, std::char_traits<char> >& std::operator>><char, std::char_traits<char> >(std::basic_istream<char, std::char_traits<char> >&, char*)@plt
+0x0000000000000c50  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(char const*) const@plt
+0x0000000000000c60  std::istream::operator>>(int&)@plt
+0x0000000000000c70  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()@plt
+0x0000000000000c80  __cxa_atexit@plt
+0x0000000000000c90  std::basic_ostream<char, std::char_traits<char> >& std::operator<< <std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*)@plt
+0x0000000000000ca0  std::ostream::operator<<(std::ostream& (*)(std::ostream&))@plt
+0x0000000000000cb0  std::allocator<char>::~allocator()@plt
+0x0000000000000cc0  __stack_chk_fail@plt
+0x0000000000000cd0  std::basic_istream<char, std::char_traits<char> >& std::operator>><char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)@plt
+0x0000000000000ce0  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&)@plt
+0x0000000000000cf0  std::ios_base::Init::Init()@plt
+0x0000000000000d00  std::ostream::operator<<(int)@plt
+0x0000000000000d10  _Unwind_Resume@plt
+0x0000000000000d20  std::allocator<char>::allocator()@plt
+0x0000000000000d30  __cxa_finalize@plt
+0x0000000000000d40  _start
+0x0000000000000d70  deregister_tm_clones
+0x0000000000000db0  register_tm_clones
+0x0000000000000e00  __do_global_dtors_aux
+0x0000000000000e40  frame_dummy
+0x0000000000000e4a  main
+0x0000000000000f6a  CheckUserPermissionAccess()
+0x000000000000108b  DisplayInfo()
+0x0000000000001277  ChangeCustomerChoice()
+0x0000000000001345  __static_initialization_and_destruction_0(int, int)
+0x000000000000138e  _GLOBAL__sub_I_username
+0x00000000000013b0  __libc_csu_init
+0x0000000000001420  __libc_csu_fini
+0x0000000000001424  _fini
+(gdb) disassemble main
+Dump of assembler code for function main:
+   0x0000000000000e4a <+0>:     push   %rbp
+   0x0000000000000e4b <+1>:     mov    %rsp,%rbp
+   0x0000000000000e4e <+4>:     lea    0x5eb(%rip),%rsi        # 0x1440
+   0x0000000000000e55 <+11>:    lea    0x201244(%rip),%rdi        # 0x2020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x0000000000000e5c <+18>:    callq  0xc90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x0000000000000e61 <+23>:    callq  0xf6a <_Z25CheckUserPermissionAccessv>
+   0x0000000000000e66 <+28>:    mov    %eax,0x201494(%rip)        # 0x202300 <answer>
+   0x0000000000000e6c <+34>:    mov    0x20148e(%rip),%eax        # 0x202300 <answer>
+   0x0000000000000e72 <+40>:    cmp    $0x1,%eax
+   0x0000000000000e75 <+43>:    je     0xe8a <main+64>
+   0x0000000000000e77 <+45>:    lea    0x5f2(%rip),%rsi        # 0x1470
+   0x0000000000000e7e <+52>:    lea    0x20121b(%rip),%rdi        # 0x2020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x0000000000000e85 <+59>:    callq  0xc90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x0000000000000e8a <+64>:    mov    0x201470(%rip),%eax        # 0x202300 <answer>
+   0x0000000000000e90 <+70>:    cmp    $0x1,%eax
+   0x0000000000000e93 <+73>:    je     0xe97 <main+77>
+   0x0000000000000e95 <+75>:    jmp    0xe61 <main+23>
+   0x0000000000000e97 <+77>:    lea    0x5f6(%rip),%rsi        # 0x1494
+   0x0000000000000e9e <+84>:    lea    0x2011fb(%rip),%rdi        # 0x2020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x0000000000000ea5 <+91>:    callq  0xc90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x0000000000000eaa <+96>:    lea    0x5ff(%rip),%rsi        # 0x14b0
+   0x0000000000000eb1 <+103>:   lea    0x2011e8(%rip),%rdi        # 0x2020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x0000000000000eb8 <+110>:   callq  0xc90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x0000000000000ebd <+115>:   lea    0x614(%rip),%rsi        # 0x14d8
+   0x0000000000000ec4 <+122>:   lea    0x2011d5(%rip),%rdi        # 0x2020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x0000000000000ecb <+129>:   callq  0xc90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x0000000000000ed0 <+134>:   lea    0x625(%rip),%rsi        # 0x14fc
+   0x0000000000000ed7 <+141>:   lea    0x2011c2(%rip),%rdi        # 0x2020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x0000000000000ede <+148>:   callq  0xc90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x0000000000000ee3 <+153>:   lea    0x20140a(%rip),%rsi        # 0x2022f4 <choice>
+   0x0000000000000eea <+160>:   lea    0x2012cf(%rip),%rdi        # 0x2021c0 <_ZSt3cin@@GLIBCXX_3.4>
+   0x0000000000000ef1 <+167>:   callq  0xc60 <_ZNSirsERi@plt>
+   0x0000000000000ef6 <+172>:   lea    0x61d(%rip),%rsi        # 0x151a
+   0x0000000000000efd <+179>:   lea    0x20119c(%rip),%rdi        # 0x2020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x0000000000000f04 <+186>:   callq  0xc90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x0000000000000f09 <+191>:   mov    %rax,%rdx
+   0x0000000000000f0c <+194>:   mov    0x2013e2(%rip),%eax        # 0x2022f4 <choice>
+   0x0000000000000f12 <+200>:   mov    %eax,%esi
+   0x0000000000000f14 <+202>:   mov    %rdx,%rdi
+   0x0000000000000f17 <+205>:   callq  0xd00 <_ZNSolsEi@plt>
+   0x0000000000000f1c <+210>:   mov    %rax,%rdx
+   0x0000000000000f1f <+213>:   mov    0x2010aa(%rip),%rax        # 0x201fd0
+   0x0000000000000f26 <+220>:   mov    %rax,%rsi
+   0x0000000000000f29 <+223>:   mov    %rdx,%rdi
+   0x0000000000000f2c <+226>:   callq  0xca0 <_ZNSolsEPFRSoS_E@plt>
+   0x0000000000000f31 <+231>:   mov    0x2013bd(%rip),%eax        # 0x2022f4 <choice>
+   0x0000000000000f37 <+237>:   cmp    $0x1,%eax
+   0x0000000000000f3a <+240>:   jne    0xf43 <main+249>
+   0x0000000000000f3c <+242>:   callq  0x108b <_Z11DisplayInfov>
+   0x0000000000000f41 <+247>:   jmp    0xf53 <main+265>
+   0x0000000000000f43 <+249>:   mov    0x2013ab(%rip),%eax        # 0x2022f4 <choice>
+   0x0000000000000f49 <+255>:   cmp    $0x2,%eax
+   0x0000000000000f4c <+258>:   jne    0xf53 <main+265>
+   0x0000000000000f4e <+260>:   callq  0x1277 <_Z20ChangeCustomerChoicev>
+   0x0000000000000f53 <+265>:   mov    0x20139b(%rip),%eax        # 0x2022f4 <choice>
+   0x0000000000000f59 <+271>:   cmp    $0x3,%eax
+   0x0000000000000f5c <+274>:   je     0xf63 <main+281>
+   0x0000000000000f5e <+276>:   jmpq   0xe97 <main+77>
+   0x0000000000000f63 <+281>:   mov    $0x0,%eax
+   0x0000000000000f68 <+286>:   pop    %rbp
+   0x0000000000000f69 <+287>:   retq   
+End of assembler dump.
+(gdb) x/s 0x1440
+0x1440: "Hello! Welcome to our Investment Company\n"
+(gdb) x/s 0x202300
+0x202300 <answer>:      ""
+(gdb) x/s 0x1470
+0x1470: "Invalid Password. Please try again\n"
+(gdb) x/s # 0x1494
+Invalid character '#' in expression.
+(gdb) x/s 0x1494
+0x1494: "What would you like to do?\n"
+(gdb) x/s 0x14b0
+0x14b0: "DISPLAY the client list (enter 1)\n"
+(gdb) x/s # 0x14b0
+Invalid character '#' in expression.
+(gdb) x/s 0x14b0
+0x14b0: "DISPLAY the client list (enter 1)\n"
+(gdb) x/s 0x14d8
+0x14d8: "CHANGE a client's choice (enter 2)\n"
+(gdb) x/s 0x14fc
+0x14fc: "Exit the program.. (enter 3)\n"
+(gdb) x/s 0x151a
+0x151a: "You chose "
+(gdb) x/s 0x201fd0
+0x201fd0:       ""
+(gdb) disassemble CheckUserPermissionAccess()
+You can't do that without a process to debug.
+(gdb) disassemble DisplayInfo()
+You can't do that without a process to debug.
+(gdb) run
+Starting program: /home/codio/workspace/Project1Files/Project_1.o 
+Hello! Welcome to our Investment Company
+Enter your username: 
+^C  
+Program received signal SIGINT, Interrupt.
+0x00007ffff7551031 in __GI___libc_read (fd=0, buf=0x555555615280, nbytes=1024) at ../sysdeps/unix/sysv/linux/read.c:27
+27      ../sysdeps/unix/sysv/linux/read.c: No such file or directory.
+(gdb) disassemble CheckUserPermissionAccess()
+'CheckUserPermissionAccess()' has unknown return type; cast the call to its declared return type
+(gdb) disassemble CheckUserPermissionAccess
+Dump of assembler code for function _Z25CheckUserPermissionAccessv:
+   0x0000555555400f6a <+0>:     push   %rbp
+   0x0000555555400f6b <+1>:     mov    %rsp,%rbp
+   0x0000555555400f6e <+4>:     push   %rbx
+   0x0000555555400f6f <+5>:     sub    $0x48,%rsp
+   0x0000555555400f73 <+9>:     mov    %fs:0x28,%rax
+   0x0000555555400f7c <+18>:    mov    %rax,-0x18(%rbp)
+   0x0000555555400f80 <+22>:    xor    %eax,%eax
+   0x0000555555400f82 <+24>:    lea    -0x45(%rbp),%rax
+   0x0000555555400f86 <+28>:    mov    %rax,%rdi
+   0x0000555555400f89 <+31>:    callq  0x555555400d20 <_ZNSaIcEC1Ev@plt>
+   0x0000555555400f8e <+36>:    lea    -0x45(%rbp),%rdx
+   0x0000555555400f92 <+40>:    lea    -0x40(%rbp),%rax
+   0x0000555555400f96 <+44>:    lea    0x588(%rip),%rsi        # 0x555555401525     ""
+   0x0000555555400f9d <+51>:    mov    %rax,%rdi
+   0x0000555555400fa0 <+54>:    callq  0x555555400ce0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EPKcRKS3_@plt>
+   0x0000555555400fa5 <+59>:    lea    -0x45(%rbp),%rax
+   0x0000555555400fa9 <+63>:    mov    %rax,%rdi
+   0x0000555555400fac <+66>:    callq  0x555555400cb0 <_ZNSaIcED1Ev@plt>
+   0x0000555555400fb1 <+71>:    movl   $0x0,-0x44(%rbp)
+   0x0000555555400fb8 <+78>:    lea    0x567(%rip),%rsi        # 0x555555401526   "Enter your username: \n"
+   0x0000555555400fbf <+85>:    lea    0x2010da(%rip),%rdi        # 0x5555556020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x0000555555400fc6 <+92>:    callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x0000555555400fcb <+97>:    lea    0x20130e(%rip),%rsi        # 0x5555556022e0 <username>  (location of input username).  
+   0x0000555555400fd2 <+104>:   lea    0x2011e7(%rip),%rdi        # 0x5555556021c0 <_ZSt3cin@@GLIBCXX_3.4>
+   0x0000555555400fd9 <+111>:   callq  0x555555400c40 <_ZStrsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_PS3_@plt>
+   0x0000555555400fde <+116>:   lea    0x558(%rip),%rsi        # 0x55555540153d   "Enter your password: \n"
+   0x0000555555400fe5 <+123>:   lea    0x2010b4(%rip),%rdi        # 0x5555556020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x0000555555400fec <+130>:   callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x0000555555400ff1 <+135>:   lea    -0x40(%rbp),%rax
+   0x0000555555400ff5 <+139>:   mov    %rax,%rsi
+   0x0000555555400ff8 <+142>:   lea    0x2011c1(%rip),%rdi        # 0x5555556021c0 <_ZSt3cin@@GLIBCXX_3.4>
+   0x0000555555400fff <+149>:   callq  0x555555400cd0 <_ZStrsIcSt11char_traitsIcESaIcEERSt13basic_istreamIT_T0_ES7_RNSt7__cxx1112basic_stringIS4_S5_T1_EE@plt>
+   0x0000555555401004 <+154>:   lea    -0x40(%rbp),%rax
+   0x0000555555401008 <+158>:   lea    0x545(%rip),%rsi        # 0x555555401554  "123"
+   0x000055555540100f <+165>:   mov    %rax,%rdi
+   0x0000555555401012 <+168>:   callq  0x555555400c50 <_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEPKc@plt>
+   0x0000555555401017 <+173>:   mov    %eax,-0x44(%rbp)
+   0x000055555540101a <+176>:   cmpl   $0x0,-0x44(%rbp)
+   0x000055555540101e <+180>:   jne    0x555555401027 <_Z25CheckUserPermissionAccessv+189>
+   0x0000555555401020 <+182>:   mov    $0x1,%ebx
+   0x0000555555401025 <+187>:   jmp    0x55555540102c <_Z25CheckUserPermissionAccessv+194>
+   0x0000555555401027 <+189>:   mov    $0x2,%ebx
+   0x000055555540102c <+194>:   lea    -0x40(%rbp),%rax
+   0x0000555555401030 <+198>:   mov    %rax,%rdi
+   0x0000555555401033 <+201>:   callq  0x555555400c70 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev@plt>
+   0x0000555555401038 <+206>:   mov    %ebx,%eax
+   0x000055555540103a <+208>:   mov    -0x18(%rbp),%rcx
+   0x000055555540103e <+212>:   xor    %fs:0x28,%rcx
+   0x0000555555401047 <+221>:   je     0x555555401084 <_Z25CheckUserPermissionAccessv+282>
+   0x0000555555401049 <+223>:   jmp    0x55555540107f <_Z25CheckUserPermissionAccessv+277>
+   0x000055555540104b <+225>:   mov    %rax,%rbx
+   0x000055555540104e <+228>:   lea    -0x45(%rbp),%rax
+   0x0000555555401052 <+232>:   mov    %rax,%rdi
+   0x0000555555401055 <+235>:   callq  0x555555400cb0 <_ZNSaIcED1Ev@plt>
+   0x000055555540105a <+240>:   mov    %rbx,%rax
+   0x000055555540105d <+243>:   mov    %rax,%rdi
+   0x0000555555401060 <+246>:   callq  0x555555400d10 <_Unwind_Resume@plt>
+   0x0000555555401065 <+251>:   mov    %rax,%rbx
+   0x0000555555401068 <+254>:   lea    -0x40(%rbp),%rax
+   0x000055555540106c <+258>:   mov    %rax,%rdi
+   0x000055555540106f <+261>:   callq  0x555555400c70 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev@plt>
+   0x0000555555401074 <+266>:   mov    %rbx,%rax
+   0x0000555555401077 <+269>:   mov    %rax,%rdi
+   0x000055555540107a <+272>:   callq  0x555555400d10 <_Unwind_Resume@plt>
+   0x000055555540107f <+277>:   callq  0x555555400cc0 <__stack_chk_fail@plt>
+   0x0000555555401084 <+282>:   add    $0x48,%rsp
+   0x0000555555401088 <+286>:   pop    %rbx
+   0x0000555555401089 <+287>:   pop    %rbp
+   0x000055555540108a <+288>:   retq   
+End of assembler dump.
+(gdb) disassemble DisplayInfo()
+'DisplayInfo()' has unknown return type; cast the call to its declared return type
+(gdb) disassemble DisplayInfo
+Dump of assembler code for function _Z11DisplayInfov:
+   0x000055555540108b <+0>:     push   %rbp
+   0x000055555540108c <+1>:     mov    %rsp,%rbp
+   0x000055555540108f <+4>:     lea    0x4c2(%rip),%rsi        # 0x555555401558
+   0x0000555555401096 <+11>:    lea    0x201003(%rip),%rdi        # 0x5555556020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x000055555540109d <+18>:    callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x00005555554010a2 <+23>:    mov    %rax,%rdx
+   0x00005555554010a5 <+26>:    mov    0x200f24(%rip),%rax        # 0x555555601fd0
+   0x00005555554010ac <+33>:    mov    %rax,%rsi
+   0x00005555554010af <+36>:    mov    %rdx,%rdi
+   0x00005555554010b2 <+39>:    callq  0x555555400ca0 <_ZNSolsEPFRSoS_E@plt>
+   0x00005555554010b7 <+44>:    lea    0x4de(%rip),%rsi        # 0x55555540159c
+   0x00005555554010be <+51>:    lea    0x200fdb(%rip),%rdi        # 0x5555556020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x00005555554010c5 <+58>:    callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x00005555554010ca <+63>:    lea    0x200f3f(%rip),%rsi        # 0x555555602010 <name1>
+   0x00005555554010d1 <+70>:    mov    %rax,%rdi
+   0x00005555554010d4 <+73>:    callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x00005555554010d9 <+78>:    lea    0x4c0(%rip),%rsi        # 0x5555554015a0
+   0x00005555554010e0 <+85>:    mov    %rax,%rdi
+   0x00005555554010e3 <+88>:    callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x00005555554010e8 <+93>:    mov    %rax,%rdx
+   0x00005555554010eb <+96>:    mov    0x200f6f(%rip),%eax        # 0x555555602060 <num1>
+   0x00005555554010f1 <+102>:   mov    %eax,%esi
+   0x00005555554010f3 <+104>:   mov    %rdx,%rdi
+   0x00005555554010f6 <+107>:   callq  0x555555400d00 <_ZNSolsEi@plt>
+   0x00005555554010fb <+112>:   mov    %rax,%rdx
+   0x00005555554010fe <+115>:   mov    0x200ecb(%rip),%rax        # 0x555555601fd0
+   0x0000555555401105 <+122>:   mov    %rax,%rsi
+   0x0000555555401108 <+125>:   mov    %rdx,%rdi
+   0x000055555540110b <+128>:   callq  0x555555400ca0 <_ZNSolsEPFRSoS_E@plt>
+   0x0000555555401110 <+133>:   lea    0x49b(%rip),%rsi        # 0x5555554015b2
+   0x0000555555401117 <+140>:   lea    0x200f82(%rip),%rdi        # 0x5555556020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x000055555540111e <+147>:   callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x0000555555401123 <+152>:   lea    0x200ef6(%rip),%rsi        # 0x555555602020 <name2>
+   0x000055555540112a <+159>:   mov    %rax,%rdi
+   0x000055555540112d <+162>:   callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x0000555555401132 <+167>:   lea    0x467(%rip),%rsi        # 0x5555554015a0
+   0x0000555555401139 <+174>:   mov    %rax,%rdi
+   0x000055555540113c <+177>:   callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x0000555555401141 <+182>:   mov    %rax,%rdx
+   0x0000555555401144 <+185>:   mov    0x200f1a(%rip),%eax        # 0x555555602064 <num2>
+   0x000055555540114a <+191>:   mov    %eax,%esi
+   0x000055555540114c <+193>:   mov    %rdx,%rdi
+   0x000055555540114f <+196>:   callq  0x555555400d00 <_ZNSolsEi@plt>
+   0x0000555555401154 <+201>:   mov    %rax,%rdx
+   0x0000555555401157 <+204>:   mov    0x200e72(%rip),%rax        # 0x555555601fd0
+   0x000055555540115e <+211>:   mov    %rax,%rsi
+   0x0000555555401161 <+214>:   mov    %rdx,%rdi
+   0x0000555555401164 <+217>:   callq  0x555555400ca0 <_ZNSolsEPFRSoS_E@plt>
+   0x0000555555401169 <+222>:   lea    0x446(%rip),%rsi        # 0x5555554015b6
+   0x0000555555401170 <+229>:   lea    0x200f29(%rip),%rdi        # 0x5555556020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x0000555555401177 <+236>:   callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x000055555540117c <+241>:   lea    0x200ead(%rip),%rsi        # 0x555555602030 <name3>
+   0x0000555555401183 <+248>:   mov    %rax,%rdi
+   0x0000555555401186 <+251>:   callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x000055555540118b <+256>:   lea    0x40e(%rip),%rsi        # 0x5555554015a0
+   0x0000555555401192 <+263>:   mov    %rax,%rdi
+   0x0000555555401195 <+266>:   callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x000055555540119a <+271>:   mov    %rax,%rdx
+   0x000055555540119d <+274>:   mov    0x200ec5(%rip),%eax        # 0x555555602068 <num3>
+   0x00005555554011a3 <+280>:   mov    %eax,%esi
+   0x00005555554011a5 <+282>:   mov    %rdx,%rdi
+   0x00005555554011a8 <+285>:   callq  0x555555400d00 <_ZNSolsEi@plt>
+   0x00005555554011ad <+290>:   mov    %rax,%rdx
+   0x00005555554011b0 <+293>:   mov    0x200e19(%rip),%rax        # 0x555555601fd0
+   0x00005555554011b7 <+300>:   mov    %rax,%rsi
+   0x00005555554011ba <+303>:   mov    %rdx,%rdi
+   0x00005555554011bd <+306>:   callq  0x555555400ca0 <_ZNSolsEPFRSoS_E@plt>
+   0x00005555554011c2 <+311>:   lea    0x3f1(%rip),%rsi        # 0x5555554015ba
+   0x00005555554011c9 <+318>:   lea    0x200ed0(%rip),%rdi        # 0x5555556020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x00005555554011d0 <+325>:   callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x00005555554011d5 <+330>:   lea    0x200e64(%rip),%rsi        # 0x555555602040 <name4>
+   0x00005555554011dc <+337>:   mov    %rax,%rdi
+   0x00005555554011df <+340>:   callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x00005555554011e4 <+345>:   lea    0x3b5(%rip),%rsi        # 0x5555554015a0
+   0x00005555554011eb <+352>:   mov    %rax,%rdi
+   0x00005555554011ee <+355>:   callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x00005555554011f3 <+360>:   mov    %rax,%rdx
+   0x00005555554011f6 <+363>:   mov    0x200e70(%rip),%eax        # 0x55555560206c <num4>
+   0x00005555554011fc <+369>:   mov    %eax,%esi
+   0x00005555554011fe <+371>:   mov    %rdx,%rdi
+   0x0000555555401201 <+374>:   callq  0x555555400d00 <_ZNSolsEi@plt>
+   0x0000555555401206 <+379>:   mov    %rax,%rdx
+   0x0000555555401209 <+382>:   mov    0x200dc0(%rip),%rax        # 0x555555601fd0
+   0x0000555555401210 <+389>:   mov    %rax,%rsi
+   0x0000555555401213 <+392>:   mov    %rdx,%rdi
+   0x0000555555401216 <+395>:   callq  0x555555400ca0 <_ZNSolsEPFRSoS_E@plt>
+   0x000055555540121b <+400>:   lea    0x39c(%rip),%rsi        # 0x5555554015be
+   0x0000555555401222 <+407>:   lea    0x200e77(%rip),%rdi        # 0x5555556020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x0000555555401229 <+414>:   callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x000055555540122e <+419>:   lea    0x200e1b(%rip),%rsi        # 0x555555602050 <name5>
+   0x0000555555401235 <+426>:   mov    %rax,%rdi
+   0x0000555555401238 <+429>:   callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x000055555540123d <+434>:   lea    0x35c(%rip),%rsi        # 0x5555554015a0
+   0x0000555555401244 <+441>:   mov    %rax,%rdi
+   0x0000555555401247 <+444>:   callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x000055555540124c <+449>:   mov    %rax,%rdx
+   0x000055555540124f <+452>:   mov    0x200e1b(%rip),%eax        # 0x555555602070 <num5>
+   0x0000555555401255 <+458>:   mov    %eax,%esi
+   0x0000555555401257 <+460>:   mov    %rdx,%rdi
+   0x000055555540125a <+463>:   callq  0x555555400d00 <_ZNSolsEi@plt>
+   0x000055555540125f <+468>:   mov    %rax,%rdx
+   0x0000555555401262 <+471>:   mov    0x200d67(%rip),%rax        # 0x555555601fd0
+   0x0000555555401269 <+478>:   mov    %rax,%rsi
+   0x000055555540126c <+481>:   mov    %rdx,%rdi
+   0x000055555540126f <+484>:   callq  0x555555400ca0 <_ZNSolsEPFRSoS_E@plt>
+   0x0000555555401274 <+489>:   nop
+   0x0000555555401275 <+490>:   pop    %rbp
+   0x0000555555401276 <+491>:   retq   
+End of assembler dump.
+(gdb) x/s 0x555555601fd0
+0x555555601fd0: "`ص\367\377\177"
+(gdb) disassemble ChangeCustomerChoice
+Dump of assembler code for function _Z20ChangeCustomerChoicev:
+   0x0000555555401277 <+0>:     push   %rbp
+   0x0000555555401278 <+1>:     mov    %rsp,%rbp
+   0x000055555540127b <+4>:     lea    0x346(%rip),%rsi        # 0x5555554015c8
+   0x0000555555401282 <+11>:    lea    0x200e17(%rip),%rdi        # 0x5555556020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x0000555555401289 <+18>:    callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x000055555540128e <+23>:    lea    0x201063(%rip),%rsi        # 0x5555556022f8 <changechoice>
+   0x0000555555401295 <+30>:    lea    0x200f24(%rip),%rdi        # 0x5555556021c0 <_ZSt3cin@@GLIBCXX_3.4>
+   0x000055555540129c <+37>:    callq  0x555555400c60 <_ZNSirsERi@plt>
+   0x00005555554012a1 <+42>:    lea    0x358(%rip),%rsi        # 0x555555401600
+   0x00005555554012a8 <+49>:    lea    0x200df1(%rip),%rdi        # 0x5555556020a0 <_ZSt4cout@@GLIBCXX_3.4>
+   0x00005555554012af <+56>:    callq  0x555555400c90 <_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt>
+   0x00005555554012b4 <+61>:    lea    0x201041(%rip),%rsi        # 0x5555556022fc <newservice>
+   0x00005555554012bb <+68>:    lea    0x200efe(%rip),%rdi        # 0x5555556021c0 <_ZSt3cin@@GLIBCXX_3.4>
+   0x00005555554012c2 <+75>:    callq  0x555555400c60 <_ZNSirsERi@plt>
+   0x00005555554012c7 <+80>:    mov    0x20102b(%rip),%eax        # 0x5555556022f8 <changechoice>
+   0x00005555554012cd <+86>:    cmp    $0x1,%eax
+   0x00005555554012d0 <+89>:    jne    0x5555554012e0 <_Z20ChangeCustomerChoicev+105>
+   0x00005555554012d2 <+91>:    mov    0x201024(%rip),%eax        # 0x5555556022fc <newservice>
+   0x00005555554012d8 <+97>:    mov    %eax,0x200d82(%rip)        # 0x555555602060 <num1>
+   0x00005555554012de <+103>:   jmp    0x555555401342 <_Z20ChangeCustomerChoicev+203>
+   0x00005555554012e0 <+105>:   mov    0x201012(%rip),%eax        # 0x5555556022f8 <changechoice>
+   0x00005555554012e6 <+111>:   cmp    $0x2,%eax
+   0x00005555554012e9 <+114>:   jne    0x5555554012f9 <_Z20ChangeCustomerChoicev+130>
+   0x00005555554012eb <+116>:   mov    0x20100b(%rip),%eax        # 0x5555556022fc <newservice>
+   0x00005555554012f1 <+122>:   mov    %eax,0x200d6d(%rip)        # 0x555555602064 <num2>
+   0x00005555554012f7 <+128>:   jmp    0x555555401342 <_Z20ChangeCustomerChoicev+203>
+   0x00005555554012f9 <+130>:   mov    0x200ff9(%rip),%eax        # 0x5555556022f8 <changechoice>
+   0x00005555554012ff <+136>:   cmp    $0x3,%eax
+   0x0000555555401302 <+139>:   jne    0x555555401312 <_Z20ChangeCustomerChoicev+155>
+   0x0000555555401304 <+141>:   mov    0x200ff2(%rip),%eax        # 0x5555556022fc <newservice>
+   0x000055555540130a <+147>:   mov    %eax,0x200d58(%rip)        # 0x555555602068 <num3>
+   0x0000555555401310 <+153>:   jmp    0x555555401342 <_Z20ChangeCustomerChoicev+203>
+   0x0000555555401312 <+155>:   mov    0x200fe0(%rip),%eax        # 0x5555556022f8 <changechoice>
+   0x0000555555401318 <+161>:   cmp    $0x4,%eax
+   0x000055555540131b <+164>:   jne    0x55555540132b <_Z20ChangeCustomerChoicev+180>
+   0x000055555540131d <+166>:   mov    0x200fd9(%rip),%eax        # 0x5555556022fc <newservice>
+   0x0000555555401323 <+172>:   mov    %eax,0x200d43(%rip)        # 0x55555560206c <num4>
+   0x0000555555401329 <+178>:   jmp    0x555555401342 <_Z20ChangeCustomerChoicev+203>
+   0x000055555540132b <+180>:   mov    0x200fc7(%rip),%eax        # 0x5555556022f8 <changechoice>
+   0x0000555555401331 <+186>:   cmp    $0x5,%eax
+   0x0000555555401334 <+189>:   jne    0x555555401342 <_Z20ChangeCustomerChoicev+203>
+   0x0000555555401336 <+191>:   mov    0x200fc0(%rip),%eax        # 0x5555556022fc <newservice>
+   0x000055555540133c <+197>:   mov    %eax,0x200d2e(%rip)        # 0x555555602070 <num5>
+   0x0000555555401342 <+203>:   nop
+   0x0000555555401343 <+204>:   pop    %rbp
+   0x0000555555401344 <+205>:   retq   
+---Type <return> to continue, or q <return> to quit---
+End of assembler dump.
+(gdb) 
+(gdb) run
+The program being debugged has been started already.
+Start it from the beginning? (y or n) y
+Starting program: /home/codio/workspace/Project1Files/Project_1.o 
+Hello! Welcome to our Investment Company
+Enter your username: 
+Connie
+Enter your password: 
+123
+What would you like to do?
+DISPLAY the client list (enter 1)
+CHANGE a client's choice (enter 2)
+Exit the program.. (enter 3)
+1
+You chose 1
+  Client's Name    Service Selected (1 = Brokerage, 2 = Retirement)
+1. Bob Jones selected option 1
+2. Sarah Davis selected option 2
+3. Amy Friendly selected option 1
+4. Johnny Smith selected option 1
+5. Carol Spears selected option 2
+What would you like to do?
+DISPLAY the client list (enter 1)
+CHANGE a client's choice (enter 2)
+Exit the program.. (enter 3)
+2
+You chose 2
+Enter the number of the client that you wish to change
+2
+Please enter the client's new service choice (1 = Brokerage, 2 = Retirement)
+2
+What would you like to do?
+DISPLAY the client list (enter 1)
+CHANGE a client's choice (enter 2)
+Exit the program.. (enter 3)
+3
+You chose 3
+[Inferior 1 (process 201) exited normally]
+(gdb) 
